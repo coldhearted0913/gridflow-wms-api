@@ -34,6 +34,15 @@ from .serializers import (
 
 @api_view(['GET'])
 @permission_classes([AllowAny])
+def api_root(request):
+    return Response(
+        {'service': 'GridFlow WMS API', 'status': 'ok', 'health': '/health/'},
+        status=status.HTTP_200_OK,
+    )
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
 def health_check(request):
     with connection.cursor() as cursor:
         cursor.execute('SELECT 1')

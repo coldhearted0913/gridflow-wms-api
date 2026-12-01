@@ -12,10 +12,12 @@ from .views import (
     UserListCreateView,
     UserResetPasswordView,
     WarehouseMapView,
+    api_root,
     health_check,
 )
 
 urlpatterns = [
+    path('', api_root, name='api-root'),
     path('health/', health_check, name='health-check'),
     path('api/auth/login/', CustomTokenObtainPairView.as_view(), name='token-obtain-pair'),
     path('api/auth/refresh/', TokenRefreshView.as_view(), name='token-refresh'),
